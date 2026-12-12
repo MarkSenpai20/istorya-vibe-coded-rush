@@ -1,0 +1,6 @@
+{
+  "name": "ISTORYA",
+  "description": "Ilocos Norte heritage AR companion featuring attraction card scanning, historical dossiers, spatial route navigation, and cultural quizzes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

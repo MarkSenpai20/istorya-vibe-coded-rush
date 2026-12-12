@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISTORYA — Heritage Knowledge Check</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="16db26460104efc7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B84A39',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDAD4',
+        'on-primary-container': '#400200',
+        'secondary': '#E2A03F',
+        'on-secondary': '#1E1B18',
+        'secondary-container': '#FFEEDD',
+        'on-secondary-container': '#2A1800',
+        'surface': '#FBF9F5',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F5F1EA',
+        'surface-container-high': '#EDE7DC',
+        'on-surface': '#1E1B18',
+        'on-surface-variant': '#615D58',
+        'outline': '#8A716D',
+        'outline-variant': '#E3DDD4',
+        'ar-reticle': '#00E5FF',
+        'on-ar-reticle': '#1E1B18',
+        'ar-scrim': '#12100E',
+        'on-ar-scrim': '#FBF9F5',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'offline': '#546E7A',
+        'on-offline': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'reticle-lock': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'reticle-lock': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'reticle-lock': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="max-w-[412px] mx-auto min-h-screen flex flex-col bg-surface pb-24">
+
+    <!-- Header & Progress Indicator -->
+    <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-outline-variant px-4 py-3 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Heritage Knowledge Check</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Post-Experience Assessment</p>
+        </div>
+        <span data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums">
+          Question 3 of 10
+        </span>
+      </div>
+
+      <!-- Continuous Progress Bar -->
+      <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress">
+        <div class="w-[30%] h-full rounded-full bg-primary"></div>
+      </div>
+    </header>
+
+    <!-- Main Quiz Content -->
+    <main class="flex-1 px-4 pt-5 flex flex-col gap-4">
+
+      <!-- Question Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-4 shadow-sm flex flex-col gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Based on: Paoay Church Card #01</span>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-snug text-balance">
+          Which architectural style was specifically developed for Paoay Church to withstand destructive seismic activity?
+        </h2>
+      </article>
+
+      <!-- Choice Selection (4 Radio Cards) -->
+      <fieldset class="flex flex-col gap-3" aria-label="Answer choices">
+        <legend class="sr-only">Select the architectural style</legend>
+
+        <!-- Option A -->
+        <button type="button" data-correct="false" class="quiz-option w-full min-h-[56px] p-4 rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-3 text-left transition-colors duration-state-change hover:bg-surface-container-low">
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="label-md" class="w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center font-label text-label-md text-on-surface shrink-0">A</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Gothic Revival</span>
+          </div>
+          <span class="w-5 h-5 rounded-full border-2 border-outline shrink-0"></span>
+        </button>
+
+        <!-- Option B (Correct State Demonstration) -->
+        <button type="button" data-correct="true" aria-pressed="true" class="quiz-option w-full min-h-[56px] p-4 rounded-md bg-success-container border-2 border-success flex items-center justify-between gap-3 text-left transition-colors duration-state-change">
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="label-md" class="w-8 h-8 rounded-full bg-success text-on-success flex items-center justify-center font-label text-label-md shrink-0">B</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-success-container">Earthquake Baroque</span>
+          </div>
+          <span class="material-symbols-outlined text-[24px] text-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+
+        <!-- Option C -->
+        <button type="button" data-correct="false" class="quiz-option w-full min-h-[56px] p-4 rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-3 text-left transition-colors duration-state-change hover:bg-surface-container-low">
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="label-md" class="w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center font-label text-label-md text-on-surface shrink-0">C</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Renaissance Neoclassical</span>
+          </div>
+          <span class="w-5 h-5 rounded-full border-2 border-outline shrink-0"></span>
+        </button>
+
+        <!-- Option D -->
+        <button type="button" data-correct="false" class="quiz-option w-full min-h-[56px] p-4 rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-3 text-left transition-colors duration-state-change hover:bg-surface-container-low">
+          <div class="flex items-center gap-3">
+            <span data-design-text-token="label-md" class="w-8 h-8 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center font-label text-label-md text-on-surface shrink-0">D</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Romanesque</span>
+          </div>
+          <span class="w-5 h-5 rounded-full border-2 border-outline shrink-0"></span>
+        </button>
+      </fieldset>
+
+      <!-- Feedback Toast / Explanation Panel -->
+      <section id="feedback-panel" aria-live="polite" class="rounded-md bg-surface-container border border-success/40 p-4 shadow-sm flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+          <h3 id="feedback-title" data-design-text-token="title-sm" class="font-title text-title-sm text-success">Correct — Earthquake Baroque</h3>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+          As highlighted in your scanned Paoay Church Attraction Card, Augustinian builders paired a low-slung nave with 24 massive coral-stone buttresses so the structure could flex and endure major Ilocos earthquakes.
+        </p>
+        <div class="pt-1 flex justify-end">
+          <a href="../landmark-dossier/LandmarkDossier.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+            <span data-design-text-token="label-md">Review Paoay Dossier</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[412px] z-30 bg-surface-container border-t border-outline-variant px-2 py-1.5">
+      <div class="grid grid-cols-4 items-center gap-1">
+        <a href="../home-discovery-hub/HomeDiscoveryHub.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-sm">Explore</span>
+        </a>
+
+        <a href="../ar-viewfinder/ARViewfinder.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 -mt-4">
+          <span class="w-12 h-12 rounded-full bg-secondary text-on-secondary shadow-md flex items-center justify-center border-2 border-surface-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_camera</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">AR Camera</span>
+        </a>
+
+        <a href="../spatial-route-navigation/SpatialRouteNavigation.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm">Map Routes</span>
+        </a>
+
+        <a href="../heritage-knowledge-check/HeritageKnowledgeCheck.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-sm">Heritage Quiz</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const options = document.querySelectorAll('.quiz-option');
+      const feedbackTitle = document.getElementById('feedback-title');
+      options.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          const isCorrect = opt.getAttribute('data-correct') === 'true';
+          feedbackTitle.textContent = isCorrect
+            ? 'Correct — Earthquake Baroque'
+            : 'Not quite — Earthquake Baroque is correct';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

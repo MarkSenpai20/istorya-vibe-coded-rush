@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISTORYA — Spatial Route Navigation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="16db26460104efc7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B84A39',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDAD4',
+        'on-primary-container': '#400200',
+        'secondary': '#E2A03F',
+        'on-secondary': '#1E1B18',
+        'secondary-container': '#FFEEDD',
+        'on-secondary-container': '#2A1800',
+        'surface': '#FBF9F5',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F5F1EA',
+        'surface-container-high': '#EDE7DC',
+        'on-surface': '#1E1B18',
+        'on-surface-variant': '#615D58',
+        'outline': '#8A716D',
+        'outline-variant': '#E3DDD4',
+        'ar-reticle': '#00E5FF',
+        'on-ar-reticle': '#1E1B18',
+        'ar-scrim': '#12100E',
+        'on-ar-scrim': '#FBF9F5',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'offline': '#546E7A',
+        'on-offline': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'reticle-lock': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'reticle-lock': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'reticle-lock': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="max-w-[412px] mx-auto min-h-screen flex flex-col bg-surface pb-24">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Ilocos Norte Route Map</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Coastal Heritage Corridor</p>
+      </div>
+      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-offline text-on-offline font-label text-label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">offline_pin</span>
+        <span data-design-text-token="label-sm">Cached Map</span>
+      </span>
+    </header>
+
+    <!-- Interactive Vector Map View -->
+    <main class="flex-1 flex flex-col">
+      <section aria-label="Interactive Ilocos Norte Map" class="relative h-[380px] w-full bg-surface-container-low border-b border-outline-variant overflow-hidden">
+        <!-- Styled Vector Map of Ilocos Norte Coastal Corridor -->
+        <svg viewBox="0 0 412 380" class="w-full h-full" aria-hidden="true">
+          <!-- West Philippine Sea -->
+          <rect x="0" y="0" width="412" height="380" fill="#E3EEF2"></rect>
+          <!-- Ilocos Norte Landmass -->
+          <path d="M165,0 L412,0 L412,380 L110,380 L120,315 L95,255 L118,195 L138,130 L178,72 L245,35 L310,18 Z" fill="#F5F1EA" stroke="#D5CEC2" stroke-width="2"></path>
+          <!-- Paoay Lake -->
+          <ellipse cx="172" cy="308" rx="18" ry="12" fill="#CFE2E8"></ellipse>
+          <!-- Manila North Road / Coastal Highway -->
+          <path d="M148,365 C152,320 142,270 158,225 C175,180 172,135 202,88 C228,50 278,34 335,28" fill="none" stroke="#E2A03F" stroke-width="3.5" stroke-dasharray="6 4"></path>
+          <!-- Active Route Polyline (Laoag -> Burgos Cape Bojeador) -->
+          <path id="route-polyline" d="M158,225 C172,185 170,138 198,92" fill="none" stroke="#B84A39" stroke-width="4" stroke-linecap="round"></path>
+        </svg>
+
+        <!-- User Live GPS Dot (Laoag City Center) -->
+        <div class="absolute left-[144px] top-[216px] flex items-center justify-center" title="Your Location">
+          <span class="w-6 h-6 rounded-full bg-ar-reticle/35 animate-ping absolute"></span>
+          <span class="w-4 h-4 rounded-full bg-ar-reticle border-2 border-surface-container shadow-sm relative"></span>
+        </div>
+
+        <!-- 5 Custom Landmark Pins -->
+        <!-- Pin 1: Bangui Wind Farm -->
+        <button type="button" data-name="Bangui Wind Farm, Bangui" data-coords="18.5326° N, 120.7155° E" data-dist="52.1 km" data-time="64 min" class="map-pin absolute left-[296px] top-[16px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+          <span class="w-9 h-9 rounded-full bg-surface-container text-primary border-2 border-primary shadow-md flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wind_power</span>
+          </span>
+          <span class="mt-0.5 px-1.5 py-0.5 rounded bg-surface-container/90 font-label text-label-sm text-on-surface shadow-sm">Bangui</span>
+        </button>
+
+        <!-- Pin 2: Cape Bojeador Lighthouse (Default Active) -->
+        <button type="button" data-name="Cape Bojeador Lighthouse, Burgos" data-coords="18.5134° N, 120.5986° E" data-dist="38.4 km" data-time="48 min" class="map-pin absolute left-[200px] top-[88px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+          <span class="w-10 h-10 rounded-full bg-primary text-on-primary border-2 border-surface-container shadow-md flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true" data-original-icon="lighthouse">circle</span>
+          </span>
+          <span class="mt-0.5 px-2 py-0.5 rounded bg-primary text-on-primary font-label text-label-sm shadow-sm">Cape Bojeador</span>
+        </button>
+
+        <!-- Pin 3: La Paz Sand Dunes -->
+        <button type="button" data-name="La Paz Sand Dunes, Laoag City" data-coords="18.2108° N, 120.5442° E" data-dist="8.5 km" data-time="16 min" class="map-pin absolute left-[112px] top-[192px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+          <span class="w-9 h-9 rounded-full bg-surface-container text-primary border-2 border-primary shadow-md flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">landscape</span>
+          </span>
+          <span class="mt-0.5 px-1.5 py-0.5 rounded bg-surface-container/90 font-label text-label-sm text-on-surface shadow-sm">La Paz</span>
+        </button>
+
+        <!-- Pin 4: Malacañang of the North -->
+        <button type="button" data-name="Malacañang of the North, Suba" data-coords="18.0819° N, 120.5318° E" data-dist="16.8 km" data-time="24 min" class="map-pin absolute left-[184px] top-[288px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+          <span class="w-9 h-9 rounded-full bg-surface-container text-primary border-2 border-primary shadow-md flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">villa</span>
+          </span>
+          <span class="mt-0.5 px-1.5 py-0.5 rounded bg-surface-container/90 font-label text-label-sm text-on-surface shadow-sm">Suba</span>
+        </button>
+
+        <!-- Pin 5: Paoay Church -->
+        <button type="button" data-name="Saint Augustine Church, Paoay" data-coords="18.0615° N, 120.5214° E" data-dist="14.2 km" data-time="21 min" class="map-pin absolute left-[136px] top-[336px] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+          <span class="w-9 h-9 rounded-full bg-surface-container text-primary border-2 border-primary shadow-md flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">church</span>
+          </span>
+          <span class="mt-0.5 px-1.5 py-0.5 rounded bg-surface-container/90 font-label text-label-sm text-on-surface shadow-sm">Paoay</span>
+        </button>
+      </section>
+
+      <!-- Active Destination Card (Bottom Drawer) -->
+      <section class="p-4 flex flex-col gap-3">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Selected Destination</span>
+              <h2 id="dest-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Cape Bojeador Lighthouse, Burgos</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">Vetted</span>
+            </span>
+          </div>
+
+          <!-- Spatial Metrics -->
+          <div class="grid grid-cols-3 gap-2 p-3 rounded bg-surface-container-low border border-outline-variant">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Coordinates</span>
+              <span id="dest-coords" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">18.5134° N, 120.5986° E</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Distance</span>
+              <span id="dest-dist" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">38.4 km</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Drive Time</span>
+              <span id="dest-time" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">48 min</span>
+            </div>
+          </div>
+
+          <!-- Dual Navigation Trigger -->
+          <div class="grid grid-cols-1 gap-2.5">
+            <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-primary text-on-primary font-label text-label-lg shadow-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-lg">Open in Google Maps / Waze</span>
+            </button>
+
+            <button id="preview-route-btn" type="button" data-component-id="button-outlined" data-component-type="button" data-component-variant="outlined" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl border-2 border-secondary bg-surface-container text-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">alt_route</span>
+              <span id="preview-route-label" data-design-text-token="label-lg">In-App Route Preview</span>
+            </button>
+          </div>
+
+          <!-- Offline Notice -->
+          <div class="flex items-start gap-2 pt-1 text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-offline shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Route paths cached for offline viewing; turn-by-turn re-routing requires GPS &amp; data.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[412px] z-30 bg-surface-container border-t border-outline-variant px-2 py-1.5">
+      <div class="grid grid-cols-4 items-center gap-1">
+        <a href="../home-discovery-hub/HomeDiscoveryHub.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-sm">Explore</span>
+        </a>
+
+        <a href="../ar-viewfinder/ARViewfinder.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 -mt-4">
+          <span class="w-12 h-12 rounded-full bg-secondary text-on-secondary shadow-md flex items-center justify-center border-2 border-surface-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_camera</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">AR Camera</span>
+        </a>
+
+        <a href="../spatial-route-navigation/SpatialRouteNavigation.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm">Map Routes</span>
+        </a>
+
+        <a href="../heritage-knowledge-check/HeritageKnowledgeCheck.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-sm">Heritage Quiz</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const pins = document.querySelectorAll('.map-pin');
+      const titleEl = document.getElementById('dest-title');
+      const coordsEl = document.getElementById('dest-coords');
+      const distEl = document.getElementById('dest-dist');
+      const timeEl = document.getElementById('dest-time');
+
+      pins.forEach(function (pin) {
+        pin.addEventListener('click', function () {
+          titleEl.textContent = pin.getAttribute('data-name');
+          coordsEl.textContent = pin.getAttribute('data-coords');
+          distEl.textContent = pin.getAttribute('data-dist');
+          timeEl.textContent = pin.getAttribute('data-time');
+        });
+      });
+
+      const previewBtn = document.getElementById('preview-route-btn');
+      const previewLabel = document.getElementById('preview-route-label');
+      const polyline = document.getElementById('route-polyline');
+      let previewing = true;
+      previewBtn.addEventListener('click', function () {
+        previewing = !previewing;
+        polyline.style.opacity = previewing ? '1' : '0.25';
+        previewLabel.textContent = previewing ? 'In-App Route Preview (Active)' : 'In-App Route Preview';
+      });
+    })();
+  </script>
+
+
+</body></html>

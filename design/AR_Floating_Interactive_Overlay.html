@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISTORYA — AR Floating Interactive Overlay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="16db26460104efc7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B84A39',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDAD4',
+        'on-primary-container': '#400200',
+        'secondary': '#E2A03F',
+        'on-secondary': '#1E1B18',
+        'secondary-container': '#FFEEDD',
+        'on-secondary-container': '#2A1800',
+        'surface': '#FBF9F5',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F5F1EA',
+        'surface-container-high': '#EDE7DC',
+        'on-surface': '#1E1B18',
+        'on-surface-variant': '#615D58',
+        'outline': '#8A716D',
+        'outline-variant': '#E3DDD4',
+        'ar-reticle': '#00E5FF',
+        'on-ar-reticle': '#1E1B18',
+        'ar-scrim': '#12100E',
+        'on-ar-scrim': '#FBF9F5',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'offline': '#546E7A',
+        'on-offline': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'reticle-lock': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'reticle-lock': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'reticle-lock': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-ar-scrim text-on-surface font-body min-h-screen antialiased">
+  <div class="max-w-[412px] mx-auto min-h-screen relative flex flex-col justify-between overflow-hidden bg-ar-scrim pb-24">
+
+    <!-- Live Camera Background -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8V86cvkfGkoXjm4nGd1HMizy1vcbjBmlqpFPMCM2GREOBrPylRX5aZzG8pOLdDBPrjQ6P_B8tHWqCU4_oKgT25rKGORSiSODrdUNH-mPYZizpdV-JiDPx6lLk77O12raE2BCeuyZ0CUrmdXcZCuTYxZm1bwSUiig-h0lPK9T_ueiP8RU6ng9pFE0Lpy-nek-EvkqFJPFOogo7ywZnW7Gr5YQVRKEs3CplZtPhVh9JHSNt-ezTQwswSPxG7GM6" alt="Live camera locked onto Paoay Church souvenir card" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="c09b698595bdfe40===../../images/ar_camera_paoay_card.jpg">
+    <div class="absolute inset-0 bg-ar-scrim/35 pointer-events-none"></div>
+
+    <!-- Top Locked HUD -->
+    <header class="relative z-10 px-4 pt-5 flex items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success text-on-success font-label text-label-sm shadow-sm">
+        <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-sm">Marker Locked</span>
+      </span>
+
+      <div class="flex items-center gap-2">
+        <a href="../ar-viewfinder/ARViewfinder.html" aria-label="Return to AR Viewfinder" class="w-12 h-12 rounded-full bg-ar-scrim/75 backdrop-blur-md border border-outline text-on-ar-scrim flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">center_focus_weak</span>
+        </a>
+        <a href="../home-discovery-hub/HomeDiscoveryHub.html" aria-label="Close AR" class="w-12 h-12 rounded-full bg-ar-scrim/75 backdrop-blur-md border border-outline text-on-ar-scrim flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Locked Cyan Reticle Anchor in Upper-Mid Viewport -->
+    <div class="relative z-10 px-10 my-4 flex items-center justify-center">
+      <div class="w-full aspect-[3/2] rounded-md border-2 border-ar-reticle bg-ar-reticle/10 flex items-end justify-end p-2">
+        <span class="px-2.5 py-1 rounded-full bg-ar-reticle text-on-ar-reticle font-label text-label-sm">Paoay Card #01</span>
+      </div>
+    </div>
+
+    <!-- Bottom-Anchored Frosted Glass Modal Sheet (16dp above nav) -->
+    <main class="relative z-20 px-4 mb-4">
+      <section aria-label="Landmark AR Overlay" class="rounded-md bg-surface-container/95 backdrop-blur-md border border-outline-variant p-4 shadow-[0px_8px_24px_rgba(0,0,0,0.25)] flex flex-col gap-3.5">
+        <!-- Drag Handle -->
+        <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto"></div>
+
+        <!-- Header & Verification Chip -->
+        <header class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">Tourism Office Vetted</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">18.0575° N, 120.5214° E</span>
+          </div>
+
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">
+            Saint Augustine Church (Paoay Church)
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Built 1710 • Earthquake Baroque Architecture • Paoay, Ilocos Norte
+          </p>
+        </header>
+
+        <!-- 2-Sentence Spatial Summary -->
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+          Standing directly ahead of you are 24 massive coral-stone buttresses engineered to absorb seismic shocks. The detached three-story bell tower to the right served as an observation post during the 1896 revolution.
+        </p>
+
+        <!-- Compact Audio Narration Bar -->
+        <div class="rounded bg-surface-container-low border border-outline-variant p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="audio-play-btn" type="button" aria-label="Play or pause audio narration" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span id="audio-play-icon" class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Audio Guide</p>
+                <p id="audio-time" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">0:24 / 1:45</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="lang-toggle" type="button" class="min-h-[36px] px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface shrink-0">
+                <span id="lang-label" data-design-text-token="label-sm">Ilokano / English</span>
+              </button>
+              <button id="vol-btn" type="button" aria-label="Toggle audio volume" class="w-9 h-9 rounded-full hover:bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+                <span id="vol-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mini Scrubbing Bar -->
+          <div class="w-full h-1.5 rounded-full bg-outline-variant overflow-hidden">
+            <div class="w-1/4 h-full bg-primary rounded-full"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Action Row -->
+        <div class="grid grid-cols-1 gap-2 pt-1">
+          <a href="../landmark-dossier/LandmarkDossier.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-primary text-on-primary font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Full Historical Narrative</span>
+          </a>
+
+          <a href="../spatial-route-navigation/SpatialRouteNavigation.html" data-component-id="button-outlined" data-component-type="button" data-component-variant="outlined" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-xl border-2 border-secondary bg-surface-container text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">directions</span>
+            <span data-design-text-token="label-md">Navigate Here</span>
+            <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums">14.2 km</span>
+          </a>
+
+          <button id="passport-btn" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md">
+            <span id="passport-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+            <span id="passport-label" data-design-text-token="label-md">Save to Visited Passport</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[412px] z-30 bg-surface-container border-t border-outline-variant px-2 py-1.5">
+      <div class="grid grid-cols-4 items-center gap-1">
+        <a href="../home-discovery-hub/HomeDiscoveryHub.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-sm">Explore</span>
+        </a>
+
+        <a href="../ar-viewfinder/ARViewfinder.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 -mt-4">
+          <span class="w-12 h-12 rounded-full bg-secondary text-on-secondary shadow-md flex items-center justify-center border-2 border-surface-container">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">photo_camera</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">AR Camera</span>
+        </a>
+
+        <a href="../spatial-route-navigation/SpatialRouteNavigation.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm">Map Routes</span>
+        </a>
+
+        <a href="../heritage-knowledge-check/HeritageKnowledgeCheck.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-sm">Heritage Quiz</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const playBtn = document.getElementById('audio-play-btn');
+      const playIcon = document.getElementById('audio-play-icon');
+      let playing = false;
+      playBtn.addEventListener('click', function () {
+        playing = !playing;
+        playIcon.textContent = playing ? 'pause' : 'play_arrow';
+      });
+
+      const langBtn = document.getElementById('lang-toggle');
+      const langLabel = document.getElementById('lang-label');
+      let langIdx = 0;
+      const langs = ['Ilokano / English', 'Ilokano (Active)', 'English (Active)'];
+      langBtn.addEventListener('click', function () {
+        langIdx = (langIdx + 1) % langs.length;
+        langLabel.textContent = langs[langIdx];
+      });
+
+      const passportBtn = document.getElementById('passport-btn');
+      const passportIcon = document.getElementById('passport-icon');
+      const passportLabel = document.getElementById('passport-label');
+      let saved = false;
+      passportBtn.addEventListener('click', function () {
+        saved = !saved;
+        passportBtn.setAttribute('aria-pressed', String(saved));
+        passportIcon.textContent = saved ? 'bookmark_added' : 'bookmark_add';
+        passportLabel.textContent = saved ? 'Saved to Passport' : 'Save to Visited Passport';
+        passportBtn.classList.toggle('bg-success-container', saved);
+        passportBtn.classList.toggle('text-on-success-container', saved);
+      });
+    })();
+  </script>
+
+
+</body></html>

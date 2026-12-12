@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISTORYA — Home Discovery Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="16db26460104efc7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B84A39',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDAD4',
+        'on-primary-container': '#400200',
+        'secondary': '#E2A03F',
+        'on-secondary': '#1E1B18',
+        'secondary-container': '#FFEEDD',
+        'on-secondary-container': '#2A1800',
+        'surface': '#FBF9F5',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F5F1EA',
+        'surface-container-high': '#EDE7DC',
+        'on-surface': '#1E1B18',
+        'on-surface-variant': '#615D58',
+        'outline': '#8A716D',
+        'outline-variant': '#E3DDD4',
+        'ar-reticle': '#00E5FF',
+        'on-ar-reticle': '#1E1B18',
+        'ar-scrim': '#12100E',
+        'on-ar-scrim': '#FBF9F5',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'offline': '#546E7A',
+        'on-offline': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'reticle-lock': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'reticle-lock': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'reticle-lock': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="max-w-[412px] mx-auto min-h-screen flex flex-col bg-surface pb-24">
+
+    <!-- Header Bar -->
+    <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm shrink-0">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">temple_buddhist</span>
+        </div>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface leading-none">ISTORYA</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mt-0.5">Ilocos Norte Heritage</p>
+        </div>
+      </div>
+
+      <!-- Offline Mode Toggle Pill -->
+      <button id="offline-toggle" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="true" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-full bg-offline text-on-offline font-label text-label-sm transition-colors duration-state-change">
+        <span id="offline-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">sync</span>
+        <span id="offline-label" data-design-text-token="label-sm">Offline Mode Ready</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 pt-4 flex flex-col gap-6">
+
+      <!-- Quick Launch Hero Card -->
+      <section aria-labelledby="hero-heading">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden shadow-sm flex flex-col">
+          <div class="relative h-44 w-full bg-surface-container-low overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_RnMVGy7KUz-dJytDqpHlLg7bUgxzuNBp6qNOomN9eRp1mq3V2s12d03dZrqbYPDEMfVM3iqQZp8reP1vAJB7LaRDoPmDLEjqUre5UXwwUaMwLfADOPAWGNqh0ZixhQI2Qx_BEoaShggTrsDxG9NxWcWVhtgIc72U10nQPXQ0mvatyImStPLhbwYY5Y2GVdtCNxNEoYaWTocNfyv-D2MA6LSABKJfEiIX15kRvgNyBC7m9c-u8Q" alt="Traveler holding an illustrated ISTORYA souvenir attraction card in front of Paoay Church" class="w-full h-full object-cover" data-stitch-original-src="b905d466b1eb5dcb===../../images/ar_card_hero.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-ar-scrim/75 via-ar-scrim/20 to-transparent"></div>
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container/90 text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">view_in_ar</span>
+              <span data-design-text-token="label-sm">AR Marker Ready</span>
+            </span>
+          </div>
+
+          <div class="p-4 flex flex-col gap-3">
+            <div class="flex flex-col gap-1">
+              <h2 id="hero-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Scan Attraction Card</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Point camera at any official ISTORYA tourist card to bring history to life.
+              </p>
+            </div>
+
+            <a href="../ar-viewfinder/ARViewfinder.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-secondary text-on-secondary font-label text-label-lg shadow-sm transition-colors duration-state-change hover:opacity-95">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_scanner</span>
+              <span data-design-text-token="label-lg">Open AR Scanner</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Featured Destinations Grid (5 Core Landmarks) -->
+      <section aria-labelledby="featured-heading" class="flex flex-col gap-3">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 id="featured-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Featured Destinations</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">5 Core Landmarks</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+
+          <!-- Landmark 1: Paoay Church -->
+          <a href="../landmark-dossier/LandmarkDossier.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden shadow-sm flex flex-col transition-colors duration-state-change hover:bg-surface-container-low">
+            <div class="relative h-40 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrmWAk0McXArmJHUnAk9tWpXAnlbzG5brU2CBqfGk2YugfaAgPK6k6zeXTQ1vmMq4h3-uPllql4-RzuiJiT1OqwDPW8DvNyYdV7EtArG794DkllkrwinL4f9G-vaNZs19P875Ub9tNc5-nW6GJBo6buVpxgBnmeWMx-TWfK--8gRVTg_pxbs2Y5fJQ4hsSIs_09xXjMKommsXIulBD8TExdGNvE7aQN2y0Yxxnh_WzSL1CZUZg9w" alt="Saint Augustine Church in Paoay, Ilocos Norte" class="w-full h-full object-cover" data-stitch-original-src="0cd7137c5357589f===../../images/paoay_church.jpg">
+              <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm shadow-sm">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+                <span data-design-text-token="label-sm">UNESCO World Heritage</span>
+              </span>
+            </div>
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Saint Augustine Church (Paoay Church)</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Paoay, Ilocos Norte</p>
+                </div>
+                <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm text-primary tabular-nums">14.2 km away</span>
+              </div>
+              <div class="pt-1 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm">Vetted by Ilocos Norte Tourism Office</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Landmark 2: Cape Bojeador Lighthouse -->
+          <a href="../spatial-route-navigation/SpatialRouteNavigation.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden shadow-sm flex flex-col transition-colors duration-state-change hover:bg-surface-container-low">
+            <div class="relative h-36 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRuvDnIANG4VgB72KgRC8frzIESIKZ_ZYXF7pcwKCQCENAebFEUP6Wr4GziKP49JEPmtVy1bsocQADrjSC3t6LmUx4oOnPszi-72gAvdxmui_EzrrK4s1UT3_K-saKT9gJ-bstKJOkMnOXwPJGQJNpX2tLaeXx6pH0WIPLRiwDquTxvpIFdC0DgIoqkwJnNvwHObNbVxtEX4MizHphWF_bKmd-THce5f7lW9lF1GIZJen2taRH3AOM" alt="Cape Bojeador Lighthouse in Burgos, Ilocos Norte" class="w-full h-full object-cover" data-stitch-original-src="1cb2397ab3b1f91b===../../images/cape_bojeador.jpg">
+            </div>
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cape Bojeador Lighthouse</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Burgos, Ilocos Norte</p>
+                </div>
+                <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm text-primary tabular-nums">38.4 km away</span>
+              </div>
+              <div class="pt-1">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm">Vetted by Ilocos Norte Tourism Office</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Landmark 3: Bangui Wind Farm -->
+          <a href="../spatial-route-navigation/SpatialRouteNavigation.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden shadow-sm flex flex-col transition-colors duration-state-change hover:bg-surface-container-low">
+            <div class="relative h-36 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj5iq6IXiUBmDWhnpE_SR1pnx8XNfOAykNgwkahR9XonDh_oPYtGuJwLY4U744QP7n-gTzqGvLIKBlMnwNEUuGyciQ4Bs_Qq_VBMaHVKYu_9MJ5CHzp0i1BbtlAJuyeUoUNwncmzSdriTTfkJMqdiiqNS8MQn_GjYh2e_p6G3csc0aIi-SqxqULiC1mX_9nlX0otOQzZiXMDys8iCNnsPtvIt96LJHxBsev4FdNgrhx_r4Ya3Oq5aRh0ii" alt="Bangui Wind Farm along Bangui Bay" class="w-full h-full object-cover" data-stitch-original-src="d69739f630ff2eba===../../images/bangui_windmills.jpg">
+            </div>
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bangui Wind Farm</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Bangui, Ilocos Norte</p>
+                </div>
+                <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm text-primary tabular-nums">52.1 km away</span>
+              </div>
+              <div class="pt-1">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm">Vetted by Ilocos Norte Tourism Office</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Landmark 4: Malacañang of the North -->
+          <a href="../landmark-dossier/LandmarkDossier.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden shadow-sm flex flex-col transition-colors duration-state-change hover:bg-surface-container-low">
+            <div class="relative h-36 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZ7PBdg_Y8u5E4Q1n1avpxtsqTnkaq_Un0pkx7u5-s_IVnqYcyYC8ZVjFUPSd0eqB332FPB4gJU4eu0mng3Y88bdcRbAnmhfM7m4smxr4Jz_GcKCxOOTD_7t5YWLPB2sZjAbtSGaYzxEJiRlCaNH-nEocrfjz6OF42rokn9hJIm87PRjFK3StyTTP1YT4Oal3DDN8NkYMBmUUCo3ekDQ4qo84LZMhUdCOM3rsO3spLtpIlSTC9YyctQtA" alt="Malacañang of the North overlooking Paoay Lake" class="w-full h-full object-cover" data-stitch-original-src="96f0d1d7a3338883===../../images/malacanang_north.jpg">
+            </div>
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Malacañang of the North</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Suba, Paoay</p>
+                </div>
+                <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm text-primary tabular-nums">16.8 km away</span>
+              </div>
+              <div class="pt-1">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm">Vetted by Ilocos Norte Tourism Office</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Landmark 5: La Paz Sand Dunes -->
+          <a href="../spatial-route-navigation/SpatialRouteNavigation.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden shadow-sm flex flex-col transition-colors duration-state-change hover:bg-surface-container-low">
+            <div class="relative h-36 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9Sa1A1m9y--Mnus6Z4ehwzroGjgOFyynCCqX1L_cW0wiBSU568FHFewTXXDL-Qa1QF5o_6P0CJlTatrF09lsp7LjqX9ux6UlJbIVGb4JjO8iiLu1QPlS7vJ3XmkUtPGaNd1WR7ELvXqhf-xd0VAX2FsT0PZkVHHMvfSne143zavOYWSVTuGLaQM7SivCUBT4H3djGShQayTuTmG1MRXBgylFv2T-Um3PS9548_51WNqnMY6Rm" alt="La Paz Sand Dunes in Laoag City" class="w-full h-full object-cover" data-stitch-original-src="58539390d4ab2c79===../../images/la_paz_dunes.jpg">
+            </div>
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">La Paz Sand Dunes</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Laoag City</p>
+                </div>
+                <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm text-primary tabular-nums">8.5 km away</span>
+              </div>
+              <div class="pt-1">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm">Vetted by Ilocos Norte Tourism Office</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[412px] z-30 bg-surface-container border-t border-outline-variant px-2 py-1.5">
+      <div class="grid grid-cols-4 items-center gap-1">
+        <a href="../home-discovery-hub/HomeDiscoveryHub.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-sm">Explore</span>
+        </a>
+
+        <a href="../ar-viewfinder/ARViewfinder.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 -mt-4">
+          <span class="w-12 h-12 rounded-full bg-secondary text-on-secondary shadow-md flex items-center justify-center border-2 border-surface-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_camera</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">AR Camera</span>
+        </a>
+
+        <a href="../spatial-route-navigation/SpatialRouteNavigation.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm">Map Routes</span>
+        </a>
+
+        <a href="../heritage-knowledge-check/HeritageKnowledgeCheck.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-sm">Heritage Quiz</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('offline-toggle');
+      const label = document.getElementById('offline-label');
+      const icon = document.getElementById('offline-icon');
+      let offlineReady = true;
+      btn.addEventListener('click', function () {
+        offlineReady = !offlineReady;
+        btn.setAttribute('aria-pressed', String(offlineReady));
+        label.textContent = offlineReady ? 'Offline Mode Ready' : 'Online Sync Active';
+        icon.textContent = offlineReady ? 'sync' : 'wifi';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISTORYA — Landmark Historical Dossier</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="16db26460104efc7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B84A39',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDAD4',
+        'on-primary-container': '#400200',
+        'secondary': '#E2A03F',
+        'on-secondary': '#1E1B18',
+        'secondary-container': '#FFEEDD',
+        'on-secondary-container': '#2A1800',
+        'surface': '#FBF9F5',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F5F1EA',
+        'surface-container-high': '#EDE7DC',
+        'on-surface': '#1E1B18',
+        'on-surface-variant': '#615D58',
+        'outline': '#8A716D',
+        'outline-variant': '#E3DDD4',
+        'ar-reticle': '#00E5FF',
+        'on-ar-reticle': '#1E1B18',
+        'ar-scrim': '#12100E',
+        'on-ar-scrim': '#FBF9F5',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'offline': '#546E7A',
+        'on-offline': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'reticle-lock': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'reticle-lock': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'reticle-lock': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased">
+  <div class="max-w-[412px] mx-auto min-h-screen flex flex-col bg-surface pb-24">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-outline-variant px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="../home-discovery-hub/HomeDiscoveryHub.html" aria-label="Back to Explore" class="w-12 h-12 rounded-full hover:bg-surface-container-low flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Historical Dossier</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Paoay, Ilocos Norte</p>
+        </div>
+      </div>
+
+      <a href="../heritage-knowledge-check/HeritageKnowledgeCheck.html" class="inline-flex items-center gap-1 min-h-[40px] px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">quiz</span>
+        <span data-design-text-token="label-sm">Quiz</span>
+      </a>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-5">
+
+      <!-- Hero Archival Photo Gallery -->
+      <section aria-label="Archival Photo Gallery" class="flex flex-col gap-3">
+        <div class="relative h-60 w-full bg-surface-container-low overflow-hidden">
+          <img id="gallery-hero-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDrmWAk0McXArmJHUnAk9tWpXAnlbzG5brU2CBqfGk2YugfaAgPK6k6zeXTQ1vmMq4h3-uPllql4-RzuiJiT1OqwDPW8DvNyYdV7EtArG794DkllkrwinL4f9G-vaNZs19P875Ub9tNc5-nW6GJBo6buVpxgBnmeWMx-TWfK--8gRVTg_pxbs2Y5fJQ4hsSIs_09xXjMKommsXIulBD8TExdGNvE7aQN2y0Yxxnh_WzSL1CZUZg9w" alt="Saint Augustine Church (Paoay Church) present-day facade" class="w-full h-full object-cover" data-stitch-original-src="0cd7137c5357589f===../../images/paoay_church.jpg">
+          <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-ar-scrim/85 via-ar-scrim/40 to-transparent">
+            <span id="gallery-era-badge" class="inline-flex px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm mb-1.5">Present-Day Photography</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-ar-scrim leading-tight">Saint Augustine Church</h2>
+          </div>
+        </div>
+
+        <!-- Swipeable / Selectable Gallery Thumbnails -->
+        <div class="px-4 grid grid-cols-3 gap-2">
+          <button type="button" data-img="../../images/paoay_church.jpg" data-era="Present-Day Photography" class="gallery-thumb rounded overflow-hidden border-2 border-primary h-16 relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrmWAk0McXArmJHUnAk9tWpXAnlbzG5brU2CBqfGk2YugfaAgPK6k6zeXTQ1vmMq4h3-uPllql4-RzuiJiT1OqwDPW8DvNyYdV7EtArG794DkllkrwinL4f9G-vaNZs19P875Ub9tNc5-nW6GJBo6buVpxgBnmeWMx-TWfK--8gRVTg_pxbs2Y5fJQ4hsSIs_09xXjMKommsXIulBD8TExdGNvE7aQN2y0Yxxnh_WzSL1CZUZg9w" alt="Present-day view" class="w-full h-full object-cover" data-stitch-original-src="0cd7137c5357589f===../../images/paoay_church.jpg">
+            <span class="absolute bottom-0 inset-x-0 bg-ar-scrim/70 text-on-ar-scrim font-label text-label-sm py-0.5 text-center">2026</span>
+          </button>
+          <button type="button" data-img="../../images/paoay_archival_1890.jpg" data-era="19th-Century Colonial Print" class="gallery-thumb rounded overflow-hidden border border-outline-variant h-16 relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBltQFJFjiuS0H_ZjrdZdWjwvDkUKjFWRhRVwenU_YCl7tjHJDTUqazC0QA5oXiK-lQOyPbE3kG3pzFUBj78BjlnLWq56ya9U1QNbvic3MU7RO0U03xFcVdfAiJxyvQB75qfPBLGE4KHXOv7OV6W4dWsVescX3pVZDkNKpnbcOT9Xwl451KijLY11snJHf2t_EGYhiqZKQEMW3BJFBc1rcBt_xYM6hX0gnw092AJ-WDylBGBl0v74o-mvQj4AqW" alt="19th-century lithograph print" class="w-full h-full object-cover" data-stitch-original-src="a0ce11d42632fe10===../../images/paoay_archival_1890.jpg">
+            <span class="absolute bottom-0 inset-x-0 bg-ar-scrim/70 text-on-ar-scrim font-label text-label-sm py-0.5 text-center">c. 1890</span>
+          </button>
+          <button type="button" data-img="../../images/ar_camera_paoay_card.jpg" data-era="Courtyard &amp; Souvenir Card" class="gallery-thumb rounded overflow-hidden border border-outline-variant h-16 relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8V86cvkfGkoXjm4nGd1HMizy1vcbjBmlqpFPMCM2GREOBrPylRX5aZzG8pOLdDBPrjQ6P_B8tHWqCU4_oKgT25rKGORSiSODrdUNH-mPYZizpdV-JiDPx6lLk77O12raE2BCeuyZ0CUrmdXcZCuTYxZm1bwSUiig-h0lPK9T_ueiP8RU6ng9pFE0Lpy-nek-EvkqFJPFOogo7ywZnW7Gr5YQVRKEs3CplZtPhVh9JHSNt-ezTQwswSPxG7GM6" alt="Courtyard field view" class="w-full h-full object-cover" data-stitch-original-src="c09b698595bdfe40===../../images/ar_camera_paoay_card.jpg">
+            <span class="absolute bottom-0 inset-x-0 bg-ar-scrim/70 text-on-ar-scrim font-label text-label-sm py-0.5 text-center">Field View</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Segmented Tabs -->
+      <section class="px-4 flex flex-col gap-4" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Landmark dossier sections" class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-surface-container-low border border-outline-variant">
+          <button role="tab" id="tab-narrative" aria-selected="true" aria-controls="panel-narrative" tabindex="0" class="dossier-tab min-h-[44px] px-2 py-2 rounded-lg bg-primary text-on-primary font-label text-label-sm text-center">
+            <span data-design-text-token="label-sm">Historical Narrative</span>
+          </button>
+          <button role="tab" id="tab-architecture" aria-selected="false" aria-controls="panel-architecture" tabindex="-1" class="dossier-tab min-h-[44px] px-2 py-2 rounded-lg text-on-surface-variant font-label text-label-sm text-center hover:bg-surface-container-high">
+            <span data-design-text-token="label-sm">Architecture &amp; Artifacts</span>
+          </button>
+          <button role="tab" id="tab-archives" aria-selected="false" aria-controls="panel-archives" tabindex="-1" class="dossier-tab min-h-[44px] px-2 py-2 rounded-lg text-on-surface-variant font-label text-label-sm text-center hover:bg-surface-container-high">
+            <span data-design-text-token="label-sm">Curated Media</span>
+          </button>
+        </div>
+
+        <!-- Tab 1 Panel: Historical Narrative -->
+        <div role="tabpanel" id="panel-narrative" aria-labelledby="tab-narrative" tabindex="0" class="dossier-panel flex flex-col gap-4">
+          <article class="rounded-md bg-surface-container border border-outline-variant p-4 flex flex-col gap-3">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Chronicle of Faith &amp; Seismic Resilience</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface leading-relaxed text-pretty">
+              Commissioned by Augustinian friar Fr. Antonio Estavillo in 1694 and completed in 1710, Saint Augustine Church of Paoay was built by Ilocano artisans using kiln-fired bricks, coral stone blocks, and sugarcane-juice lime mortar.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant leading-relaxed text-pretty">
+              Following devastating tremors in 1706 and 1927, its low-slung nave and sweeping lateral buttresses preserved the sanctuary intact, earning UNESCO World Heritage inscription in 1993 under Baroque Churches of the Philippines.
+            </p>
+            <div class="pt-2 border-t border-outline-variant flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Primary Citations</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                • UNESCO World Heritage List Ref. 677bis (1993)<br>
+                • National Historical Commission of the Philippines Marker (1973)
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Tab 2 Panel: Architecture & Artifacts -->
+        <div role="tabpanel" id="panel-architecture" aria-labelledby="tab-architecture" tabindex="0" class="dossier-panel hidden flex flex-col gap-3">
+          <article class="rounded-md bg-surface-container border border-outline-variant p-4 flex flex-col gap-3">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Structural Highlights</h3>
+            <ul class="flex flex-col gap-3">
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">foundation</span>
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">24 Volute Coral-Stone Buttresses</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Up to 1.67 meters thick at the base, anchoring the lateral walls against ground liquefaction.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">castle</span>
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Detached 3-Story Bell Tower</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Positioned away from the nave so falling masonry cannot crush the sanctuary during earthquakes.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Tab 3 Panel: Curated Archival Media -->
+        <div role="tabpanel" id="panel-archives" aria-labelledby="tab-archives" tabindex="0" class="dossier-panel hidden flex flex-col gap-3">
+          <article class="rounded-md bg-surface-container border border-outline-variant p-4 flex flex-col gap-3">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Restoration Timeline</h3>
+            <div class="flex flex-col gap-2.5 border-l-2 border-secondary pl-3">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">1973</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Declared a National Cultural Treasure via Presidential Decree No. 260.</p>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">1993</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Inscribed as a UNESCO World Heritage Site.</p>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2020–2025</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Lime-mortar conservation and structural laser-scanning archive completed.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Vetting & Governance Footer -->
+      <section class="px-4">
+        <div class="rounded-md bg-success-container border border-success/30 p-4 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[22px] text-success shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-container text-pretty">
+            Content compiled and validated in coordination with the Provincial Government of Ilocos Norte &amp; accredited cultural references.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[412px] z-30 bg-surface-container border-t border-outline-variant px-2 py-1.5">
+      <div class="grid grid-cols-4 items-center gap-1">
+        <a href="../home-discovery-hub/HomeDiscoveryHub.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-sm">Explore</span>
+        </a>
+
+        <a href="../ar-viewfinder/ARViewfinder.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 -mt-4">
+          <span class="w-12 h-12 rounded-full bg-secondary text-on-secondary shadow-md flex items-center justify-center border-2 border-surface-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_camera</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">AR Camera</span>
+        </a>
+
+        <a href="../spatial-route-navigation/SpatialRouteNavigation.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+          <span data-design-text-token="label-sm">Map Routes</span>
+        </a>
+
+        <a href="../heritage-knowledge-check/HeritageKnowledgeCheck.html" class="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">quiz</span>
+          <span data-design-text-token="label-sm">Heritage Quiz</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const heroImg = document.getElementById('gallery-hero-img');
+      const eraBadge = document.getElementById('gallery-era-badge');
+      const thumbs = document.querySelectorAll('.gallery-thumb');
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          heroImg.src = thumb.getAttribute('data-img');
+          eraBadge.textContent = thumb.getAttribute('data-era');
+          thumbs.forEach(function (t) {
+            t.classList.remove('border-2', 'border-primary');
+            t.classList.add('border', 'border-outline-variant');
+          });
+          thumb.classList.remove('border', 'border-outline-variant');
+          thumb.classList.add('border-2', 'border-primary');
+        });
+      });
+
+      const tabs = document.querySelectorAll('.dossier-tab');
+      const panels = document.querySelectorAll('.dossier-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const targetId = tab.getAttribute('aria-controls');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.tabIndex = active ? 0 : -1;
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+          panels.forEach(function (p) {
+            if (p.id === targetId) {
+              p.classList.remove('hidden');
+            } else {
+              p.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
